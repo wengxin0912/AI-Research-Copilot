@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Research Question Generation - AI Research Copilot</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body class="workspace-page rq-page">
+    <div class="workspace-shell">
+      <header class="topbar workspace-topbar">
+        <a class="brand" href="./index.html">
+          <span class="brand-mark"><svg viewBox="0 0 24 24" fill="none"><path d="M6.5 7.5 12 4l5.5 3.5v7L12 18l-5.5-3.5v-7Z" /><path d="m9.2 11.3 1.8 1.8 3.9-4.2" /></svg></span>
+          <span>AI Research Copilot</span>
+        </a>
+        <nav class="main-nav">
+          <a class="nav-link" href="./index.html"><svg viewBox="0 0 24 24" fill="none"><path d="M4 5.5h7V12H4zM13 5.5h7V12h-7zM4 14h7v6H4zM13 14h7v6h-7z" /></svg>工作台</a>
+          <a class="nav-link" href="./gap-analysis.html"><svg viewBox="0 0 24 24" fill="none"><path d="M4 19V8m5 11V5m5 14v-7m5 7V9" /></svg>Gap Analysis</a>
+          <a class="nav-link active" href="#"><svg viewBox="0 0 24 24" fill="none"><path d="M5 6h14v10H9l-4 3V6Z" /><path d="M9 10h6" /></svg>RQ Generation</a>
+        </nav>
+        <button class="profile" type="button"><span class="profile-avatar">林</span><span class="profile-copy"><strong>林同学</strong><small>研究生版</small></span></button>
+      </header>
+
+      <section class="project-context">
+        <div class="context-main">
+          <a href="./gap-analysis.html" class="back-link">← 返回 Gap Analysis</a>
+          <div><span class="context-kicker">CURRENT PROJECT</span><h1 id="project-topic"></h1></div>
+        </div>
+        <div class="context-stats">
+          <div><small>当前阶段</small><strong class="context-status"><i></i> RQ Generation</strong></div>
+          <div><small>已选择 Gap</small><strong><span id="context-gap-count">0</span> 个</strong></div>
+          <div><small>下一步</small><strong>Research Package</strong></div>
+        </div>
+      </section>
+
+      <main id="rq-workspace" class="rq-workspace">
+        <aside class="rq-gaps-panel workspace-column">
+          <div class="rq-column-heading"><span class="section-kicker">FROM PRIORITIZATION</span><h2>Selected Gaps</h2><p>来自 Gap Prioritization 的候选研究机会</p></div>
+          <div id="rq-gap-list" class="rq-gap-list"></div>
+        </aside>
+
+        <section class="rq-generator-panel workspace-column">
+          <div class="rq-column-heading generator-heading">
+            <div><span class="section-kicker">QUESTION FORMULATION</span><h2>Research Question Generator</h2><p>From prioritized gaps to discussable research questions</p></div>
+            <span class="rq-candidate-count">3 Candidates</span>
+          </div>
+          <div id="rq-candidate-list" class="rq-candidate-list"></div>
+        </section>
+
+        <aside class="rq-insights-panel workspace-column">
+          <div class="rq-column-heading"><span class="section-kicker">QUESTION ANALYSIS</span><h2>RQ Insights</h2><p>当前研究问题的贡献、证据与可行性分析</p></div>
+          <div id="rq-insights"></div>
+        </aside>
+      </main>
+
+      <section id="selected-rq-section" class="selected-rq-section">
+        <div class="selected-rq-heading">
+          <div><span class="section-kicker">PACKAGE INPUT</span><h2>Selected Research Questions</h2><p>将进入 Research Package 的候选研究问题</p></div>
+          <span class="selected-counter">Selected RQs (<b id="selected-rq-count">0</b>)</span>
+        </div>
+        <div id="selected-rq-list" class="selected-rq-list"></div>
+      </section>
+
+      <section id="rq-empty-state" class="workspace-empty-state" hidden>
+        <span class="empty-state-icon">RQ</span>
+        <span class="section-kicker">RESEARCH QUESTION GENERATION</span>
+        <h1>请先完成 Gap Analysis</h1>
+        <p>你需要先选择 1–3 个 Candidate Gaps，系统才能生成 Research Questions。</p>
+        <a class="secondary-button" href="./gap-analysis.html">返回 Gap Analysis</a>
+      </section>
+
+      <div id="rq-actions" class="workspace-actions">
+        <div class="selection-summary"><span id="rq-action-count">0</span><div><strong>已选择 RQ</strong><small>最多选择 3 个研究问题</small></div></div>
+        <div class="next-step-copy"><small>Next Step</small><strong>Build a traceable Research Package.</strong></div>
+        <div class="workspace-action-buttons">
+          <a class="ghost-button rq-back-button" href="./gap-analysis.html">← Back to Gap Analysis</a>
+          <button class="secondary-button" id="generate-package" type="button">Generate Research Package <span>→</span></button>
+        </div>
+      </div>
+    </div>
+    <script src="./rq-generation.js"></script>
+  </body>
+</html>

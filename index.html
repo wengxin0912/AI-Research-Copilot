@@ -1,0 +1,271 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="AI Research Copilot：从研究方向到可与导师讨论的 Research Package。" />
+    <title>AI Research Copilot - 工作台</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="page-shell">
+      <header class="topbar">
+        <a class="brand" href="#top" aria-label="AI Research Copilot 首页">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none">
+              <path d="M6.5 7.5 12 4l5.5 3.5v7L12 18l-5.5-3.5v-7Z" />
+              <path d="m9.2 11.3 1.8 1.8 3.9-4.2" />
+            </svg>
+          </span>
+          <span>AI Research Copilot</span>
+        </a>
+
+        <nav class="main-nav" aria-label="主导航">
+          <a class="nav-link active" href="#top">
+            <svg viewBox="0 0 24 24" fill="none"><path d="M4 5.5A1.5 1.5 0 0 1 5.5 4h5v7h-7V5.5ZM13.5 4h5A1.5 1.5 0 0 1 20 5.5V9h-6.5V4ZM3.5 14h7v6h-5A1.5 1.5 0 0 1 4 18.5V14ZM13.5 12h6.5v6.5A1.5 1.5 0 0 1 18.5 20h-5v-8Z" /></svg>
+            工作台
+          </a>
+          <a class="nav-link" href="#workflow">
+            <svg viewBox="0 0 24 24" fill="none"><path d="M5 4.5h10.5A2.5 2.5 0 0 1 18 7v13H7a3 3 0 0 1-3-3V5.5A1 1 0 0 1 5 4.5Z" /><path d="M7 16.5h11M8 8h6M8 11h7" /></svg>
+            知识库
+          </a>
+          <a class="nav-link" href="#projects">
+            <svg viewBox="0 0 24 24" fill="none"><path d="M4 7.5A2.5 2.5 0 0 1 6.5 5H10l2 2h5.5A2.5 2.5 0 0 1 20 9.5v7A2.5 2.5 0 0 1 17.5 19h-11A2.5 2.5 0 0 1 4 16.5v-9Z" /><path d="M8 12h8M8 15h5" /></svg>
+            最近项目
+          </a>
+        </nav>
+
+        <button class="profile" type="button" aria-label="打开用户菜单">
+          <span class="profile-avatar">林</span>
+          <span class="profile-copy"><strong>林同学</strong><small>研究生版</small></span>
+          <svg viewBox="0 0 20 20" fill="none"><path d="m6.5 8 3.5 3.5L13.5 8" /></svg>
+        </button>
+      </header>
+
+      <main id="top">
+        <section class="hero">
+          <div class="eyebrow"><span class="eyebrow-dot"></span>从选题灵感到 Research Package</div>
+          <h1>把研究方向，变成<br /><span>可讨论的研究问题</span></h1>
+          <p class="hero-subtitle">
+            通过文献结构化、Research Gap 分析和研究问题生成，<br class="desktop-break" />
+            帮助研究生更高效完成选题与开题准备。
+          </p>
+
+          <div class="research-panel">
+            <div class="panel-glow" aria-hidden="true"></div>
+            <div class="panel-header">
+              <label class="input-label" for="research-input">创建新的研究分析</label>
+              <span class="workspace-badge"><i></i> AI Workspace</span>
+            </div>
+            <div class="research-input-wrap">
+              <textarea id="research-input" rows="3" maxlength="200" placeholder="请输入你的研究方向或关键词"></textarea>
+              <span class="char-count"><span id="char-count">0</span>/200</span>
+            </div>
+
+            <div class="example-row">
+              <span class="example-label">试试这些</span>
+              <button class="example-chip" type="button">大模型在教育中的应用</button>
+              <button class="example-chip" type="button">医学影像中的 AI 偏差</button>
+              <button class="example-chip" type="button">因果推断中的网络干扰</button>
+            </div>
+
+            <div class="preference-divider"></div>
+            <div class="preferences">
+              <fieldset class="preference-group">
+                <legend><svg viewBox="0 0 20 20" fill="none"><path d="M3 16.5h14M5 14V9m5 5V4m5 10v-7" /></svg>研究类型</legend>
+                <div class="option-list">
+                  <button class="option active" type="button">定量研究</button>
+                  <button class="option" type="button">定性研究</button>
+                  <button class="option" type="button">混合研究</button>
+                </div>
+              </fieldset>
+              <fieldset class="preference-group">
+                <legend><svg viewBox="0 0 20 20" fill="none"><circle cx="10" cy="10" r="7" /><path d="M10 6v4l2.8 1.8" /></svg>研究周期</legend>
+                <div class="option-list">
+                  <button class="option" type="button">3个月</button>
+                  <button class="option active" type="button">6个月</button>
+                  <button class="option" type="button">1年</button>
+                </div>
+              </fieldset>
+              <fieldset class="preference-group">
+                <legend><svg viewBox="0 0 20 20" fill="none"><ellipse cx="10" cy="5" rx="6.5" ry="2.5" /><path d="M3.5 5v5c0 1.4 2.9 2.5 6.5 2.5s6.5-1.1 6.5-2.5V5M3.5 10v5c0 1.4 2.9 2.5 6.5 2.5s6.5-1.1 6.5-2.5v-5" /></svg>数据条件</legend>
+                <div class="option-list">
+                  <button class="option active" type="button">公开数据集</button>
+                  <button class="option" type="button">问卷调查</button>
+                  <button class="option" type="button">实验数据</button>
+                </div>
+              </fieldset>
+            </div>
+
+            <button class="primary-button" id="start-analysis" type="button">
+              <span class="button-icon"><svg viewBox="0 0 20 20" fill="none"><path d="m11.5 2.5-6 9h4l-1 6 6-9h-4l1-6Z" /></svg></span>
+              <span class="button-text">开始 Gap Analysis</span>
+              <svg class="arrow-icon" viewBox="0 0 20 20" fill="none"><path d="M4 10h11M11 6l4 4-4 4" /></svg>
+            </button>
+            <p class="privacy-note"><svg viewBox="0 0 16 16" fill="none"><path d="M4 7V5a4 4 0 0 1 8 0v2M3 7h10v7H3V7Z" /></svg>你的研究内容仅用于本次分析，不会用于模型训练</p>
+
+            <div class="task-progress" id="task-progress" aria-live="polite">
+              <div class="task-progress-head">
+                <div>
+                  <span class="task-label">GAP ANALYSIS TASK</span>
+                  <strong id="task-title">正在创建分析任务</strong>
+                </div>
+                <span class="progress-value" id="progress-value">0%</span>
+              </div>
+              <div class="progress-track"><span id="progress-bar"></span></div>
+              <ol class="progress-steps">
+                <li data-step="0"><span></span>正在检索相关文献...</li>
+                <li data-step="1"><span></span>正在构建领域地图...</li>
+                <li data-step="2"><span></span>正在分析潜在 Research Gap...</li>
+              </ol>
+              <div class="task-ready" id="task-ready">
+                <span>分析任务已创建，正在进入 Gap Analysis 工作区</span>
+                <button type="button" id="enter-workspace">进入工作区 <b>→</b></button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="workspace-section recent-projects" id="projects">
+          <div class="section-heading">
+            <div><span class="section-kicker">RECENT PROJECTS</span><h2>最近项目</h2></div>
+            <button class="text-button" type="button">查看全部项目 <span>→</span></button>
+          </div>
+          <div class="project-grid">
+            <article class="project-card">
+              <div class="project-top"><span class="project-icon violet">LLM</span><button class="more-button" aria-label="更多操作">•••</button></div>
+              <h3>大模型在教育中的应用</h3>
+              <p>生成式 AI · 高等教育 · 学习效果</p>
+              <div class="project-progress"><span style="width: 68%"></span></div>
+              <div class="project-meta"><span class="status gap"><i></i> Gap 已生成</span><time>2 天前</time></div>
+              <button class="project-action" type="button">继续分析 <span>→</span></button>
+            </article>
+            <article class="project-card">
+              <div class="project-top"><span class="project-icon blue">CI</span><button class="more-button" aria-label="更多操作">•••</button></div>
+              <h3>因果推断中的网络干扰</h3>
+              <p>因果推断 · 社交网络 · 干扰效应</p>
+              <div class="project-progress"><span style="width: 86%"></span></div>
+              <div class="project-meta"><span class="status ready"><i></i> Research Question 已生成</span><time>昨天</time></div>
+              <button class="project-action" type="button">查看结果 <span>→</span></button>
+            </article>
+            <article class="project-card">
+              <div class="project-top"><span class="project-icon cyan">AI</span><button class="more-button" aria-label="更多操作">•••</button></div>
+              <h3>医学影像中的 AI 偏差</h3>
+              <p>医学影像 · 算法公平 · 数据偏差</p>
+              <div class="project-progress"><span class="indeterminate"></span></div>
+              <div class="project-meta"><span class="status running"><i></i> 文献分析中</span><time>3 天前</time></div>
+              <button class="project-action" type="button">继续分析 <span>→</span></button>
+            </article>
+          </div>
+        </section>
+
+        <section class="workflow-section" id="workflow">
+          <div class="workflow-intro">
+            <span class="section-kicker">RESEARCH WORKFLOW</span>
+            <h2>从一个方向，到一份可讨论的研究准备包</h2>
+            <p>每一步都保留来源、判断依据与上下文，让研究问题不是凭空生成，而是从证据中逐步生长。</p>
+            <div class="workflow-note">
+              <svg viewBox="0 0 24 24" fill="none"><path d="M5 12h4l2-5 3 10 2-5h3" /><circle cx="12" cy="12" r="9" /></svg>
+              <div><strong>Evidence-first</strong><span>每个 Gap 都可以回溯到具体文献证据</span></div>
+            </div>
+          </div>
+          <div class="timeline">
+            <div class="timeline-item complete"><span class="timeline-marker">01</span><div><small>START</small><h3>研究方向</h3><p>输入主题、研究偏好与现实约束</p></div></div>
+            <div class="timeline-item"><span class="timeline-marker">02</span><div><small>DISCOVER</small><h3>文献发现</h3><p>定位核心文献与关键研究群</p></div></div>
+            <div class="timeline-item"><span class="timeline-marker">03</span><div><small>STRUCTURE</small><h3>文献结构化</h3><p>提取问题、方法、数据与结论</p></div></div>
+            <div class="timeline-item featured"><span class="timeline-marker">04</span><div><span class="core-badge">CORE CAPABILITY</span><small>CONNECT</small><h3>Evidence Linking</h3><p>连接结论、冲突、限制与来源证据</p></div></div>
+            <div class="timeline-item"><span class="timeline-marker">05</span><div><small>ANALYZE</small><h3>Research Gap</h3><p>识别未解问题与潜在研究机会</p></div></div>
+            <div class="timeline-item"><span class="timeline-marker">06</span><div><small>FORMULATE</small><h3>Research Question</h3><p>形成可讨论、可验证的研究问题</p></div></div>
+            <div class="timeline-item final"><span class="timeline-marker">07</span><div><small>DELIVER</small><h3>Research Package</h3><p>汇总证据、问题、假设与设计参考</p></div></div>
+          </div>
+        </section>
+
+        <section class="capabilities">
+          <div class="section-heading">
+            <div><span class="section-kicker">CORE CAPABILITIES</span><h2>不是替你选题，而是让选题更有依据</h2></div>
+            <p>围绕研究机会发现构建的 AI 工作流，<br />每一步都服务于更好的 Research Question。</p>
+          </div>
+          <div class="capability-grid">
+            <article class="capability-card card-blue">
+              <span class="card-number">01</span><div class="card-icon"><svg viewBox="0 0 28 28" fill="none"><circle cx="12" cy="12" r="7" /><path d="m17 17 6 6M9 10h6M9 13h4" /></svg></div>
+              <h3>文献发现与结构化</h3><p>快速定位核心文献，提取研究问题、方法、样本、结论与限制。</p><span class="card-link">建立领域地图 <b>→</b></span>
+            </article>
+            <article class="capability-card card-violet">
+              <span class="card-number">02</span><div class="card-icon"><svg viewBox="0 0 28 28" fill="none"><path d="M5 8h7v6H5zM16 14h7v6h-7zM12 11h4M14 11v6" /></svg></div>
+              <h3>Evidence Linking</h3><p>把研究结论、矛盾与局限连接到原始证据，形成可追溯的 Gap 判断。</p><span class="card-link">连接研究证据 <b>→</b></span>
+            </article>
+            <article class="capability-card card-cyan">
+              <span class="card-number">03</span><div class="card-icon"><svg viewBox="0 0 28 28" fill="none"><path d="M5 6.5A2.5 2.5 0 0 1 7.5 4h13A2.5 2.5 0 0 1 23 6.5v10a2.5 2.5 0 0 1-2.5 2.5H12l-5.5 4v-4A2.5 2.5 0 0 1 4 16.5v-10Z" /><path d="M9 9h10M9 13h7" /></svg></div>
+              <h3>Gap 与问题生成</h3><p>从证据链中识别研究机会，形成可与导师讨论的 Research Question。</p><span class="card-link">形成研究问题 <b>→</b></span>
+            </article>
+            <article class="capability-card phase-card">
+              <span class="future-badge">FUTURE CAPABILITY</span><div class="card-icon"><svg viewBox="0 0 28 28" fill="none"><path d="M5 7h18M8 4v6M20 4v6M6 12h16v11H6zM10 16h3M15 16h3" /></svg></div>
+              <h3>Research Design Assistant <em>（Phase 2）</em></h3><p>轻量研究设计建议：提供研究类型、数据条件与方法路径参考。</p><span class="card-link muted">未来能力</span>
+            </article>
+          </div>
+        </section>
+
+        <section class="metrics-section">
+          <div class="metrics-copy"><span class="section-kicker">RESEARCH IN MOTION</span><h2>已帮助用户</h2><p>把模糊想法推进为更清晰、可验证、可讨论的研究机会。</p></div>
+          <div class="metrics-grid">
+            <div class="metric"><strong data-count="1000">1000+</strong><span>研究方向分析</span></div>
+            <div class="metric"><strong data-count="500">500+</strong><span>Research Gap 发现</span></div>
+            <div class="metric"><strong data-count="300">300+</strong><span>Research Question 生成</span></div>
+            <div class="metric"><strong data-count="200">200+</strong><span>导师讨论包导出</span></div>
+          </div>
+        </section>
+
+        <section class="package-section">
+          <div class="package-copy">
+            <span class="section-kicker">FINAL OUTPUT</span>
+            <h2>最终输出示例</h2>
+            <p>不是一段转瞬即逝的 AI 回答，而是一份结构完整、证据可追溯、可以直接带去组会的 Research Package。</p>
+            <div class="package-actions">
+              <button class="secondary-button" type="button"><svg viewBox="0 0 20 20" fill="none"><path d="M10 3v10m0 0 4-4m-4 4L6 9M4 16h12" /></svg>导出 PDF</button>
+              <button class="ghost-button" type="button"><svg viewBox="0 0 20 20" fill="none"><circle cx="6" cy="10" r="2" /><circle cx="14" cy="5" r="2" /><circle cx="14" cy="15" r="2" /><path d="m8 9 4-3M8 11l4 3" /></svg>分享导师</button>
+            </div>
+          </div>
+          <article class="package-preview">
+            <div class="document-top">
+              <div><span class="document-logo">AR</span><div><strong>Research Package</strong><small>大模型在教育中的应用</small></div></div>
+              <span class="document-version">v1.0</span>
+            </div>
+            <div class="document-summary"><span>READY FOR DISCUSSION</span><p>围绕生成式 AI 对大学生深度学习行为的影响机制，形成初步研究机会与证据链。</p></div>
+            <ul class="package-list">
+              <li><span>✓</span><div><strong>Research Gap</strong><small>3 个具有证据支持的潜在空白</small></div><b>03</b></li>
+              <li><span>✓</span><div><strong>Research Question</strong><small>主问题与 2 个子问题</small></div><b>03</b></li>
+              <li><span>✓</span><div><strong>Hypothesis</strong><small>可检验的初步关系假设</small></div><b>04</b></li>
+              <li><span>✓</span><div><strong>Evidence Summary</strong><small>核心证据、冲突与研究限制</small></div><b>12</b></li>
+              <li class="future"><span>＋</span><div><strong>Design Suggestions <em>（Phase 2）</em></strong><small>类型 / 数据 / 方法参考</small></div><b>FUTURE</b></li>
+            </ul>
+          </article>
+        </section>
+
+        <section class="positioning-section">
+          <div class="positioning-heading"><span class="section-kicker">WHY AI RESEARCH COPILOT</span><h2>理解已有研究之后，下一步是什么？</h2></div>
+          <div class="positioning-board">
+            <div class="existing-tools">
+              <span class="column-label">EXISTING TOOLS</span>
+              <div class="tool-row"><strong>ChatGPT</strong><span>General QA</span><span>Writing</span></div>
+              <div class="tool-row"><strong>Perplexity</strong><span>Search</span><span>Sources</span></div>
+              <div class="tool-row"><strong>Elicit</strong><span>Paper Review</span><span>Literature Summary</span></div>
+            </div>
+            <div class="positioning-divider">
+              <span>Understand Existing Research</span>
+              <i>↓</i>
+              <strong>Create New Research</strong>
+            </div>
+            <div class="copilot-tools">
+              <div class="copilot-head"><span class="brand-mark mini"><svg viewBox="0 0 24 24" fill="none"><path d="M6.5 7.5 12 4l5.5 3.5v7L12 18l-5.5-3.5v-7Z" /><path d="m9.2 11.3 1.8 1.8 3.9-4.2" /></svg></span><div><span class="column-label">THE RESEARCH WORKSPACE</span><strong>AI Research Copilot</strong></div></div>
+              <ul><li><span>01</span>Research Gap Discovery</li><li><span>02</span>Research Question Generation</li><li><span>03</span>Research Package Creation</li></ul>
+            </div>
+          </div>
+          <p class="positioning-statement">现有工具帮助研究者理解已有知识；<strong>AI Research Copilot 帮助研究者发现新的研究机会。</strong></p>
+        </section>
+      </main>
+
+      <footer><span>AI Research Copilot</span><span>让每一次选题，都从更好的问题开始。</span><span>© 2026 Research Workspace</span></footer>
+    </div>
+    <script src="./app.js"></script>
+  </body>
+</html>

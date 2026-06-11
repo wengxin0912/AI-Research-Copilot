@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Research Package - AI Research Copilot</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body class="package-page">
+    <header class="topbar package-topbar">
+      <a class="brand" href="./index.html"><span class="brand-mark"><svg viewBox="0 0 24 24" fill="none"><path d="M6.5 7.5 12 4l5.5 3.5v7L12 18l-5.5-3.5v-7Z" /><path d="m9.2 11.3 1.8 1.8 3.9-4.2" /></svg></span><span>AI Research Copilot</span></a>
+      <nav class="main-nav"><a class="nav-link" href="./index.html">工作台</a><a class="nav-link" href="./gap-analysis.html">Gap Analysis</a><a class="nav-link" href="./rq-generation.html">RQ Generation</a><a class="nav-link active" href="#">Research Package</a></nav>
+      <div class="package-nav-actions"><button class="ghost-button package-export" type="button">Export PDF</button><button class="secondary-button package-share" type="button">Share with Advisor</button></div>
+    </header>
+
+    <main id="package-content" class="package-report">
+      <section class="package-hero">
+        <div><a href="./rq-generation.html" class="back-link">← Back to RQ Generation</a><span class="section-kicker">FINAL DELIVERABLE</span><h1>Research Package</h1><p>可与导师讨论的研究准备包</p></div>
+        <div class="package-ready-badge"><i>✓</i><span><strong>Ready for Discussion</strong><small>Evidence-linked · Structured · Exportable</small></span></div>
+      </section>
+
+      <section class="report-card overview-card">
+        <div class="report-heading"><div><span class="section-kicker">01 · OVERVIEW</span><h2>Research Package Overview</h2></div><span class="report-status">COMPLETE</span></div>
+        <div class="overview-grid">
+          <div><small>项目名称</small><strong id="package-project-name"></strong></div>
+          <div><small>生成时间</small><strong>Today</strong></div>
+          <div><small>Selected Gaps</small><strong id="package-gap-count">0</strong></div>
+          <div><small>Selected RQs</small><strong id="package-rq-count">0</strong></div>
+        </div>
+        <div class="completion-row"><span>✓ Research Gap</span><span>✓ Research Question</span><span>✓ Hypothesis</span><span>✓ Evidence Summary</span><span>✓ Advisor Discussion Checklist</span></div>
+      </section>
+
+      <section class="report-card">
+        <div class="report-heading"><div><span class="section-kicker">02 · RESEARCH OPPORTUNITY</span><h2>Selected Research Gap</h2></div></div>
+        <div id="package-gap"></div>
+      </section>
+
+      <section class="report-card">
+        <div class="report-heading"><div><span class="section-kicker">03 · QUESTION FORMULATION</span><h2>Research Question</h2></div></div>
+        <div id="package-questions"></div>
+      </section>
+
+      <section class="report-card hypothesis-card">
+        <div class="report-heading"><div><span class="section-kicker">04 · TESTABLE EXPECTATION</span><h2>Initial Hypothesis</h2></div></div>
+        <div id="package-hypotheses"></div>
+      </section>
+
+      <section class="report-card">
+        <div class="report-heading"><div><span class="section-kicker">05 · TRACEABLE FOUNDATION</span><h2>Evidence Summary</h2><p>从文献证据到 Research Gap，再到 Research Question。</p></div><span class="evidence-live"><i></i> Evidence Linked</span></div>
+        <div id="package-evidence" class="package-evidence-grid"></div>
+      </section>
+
+      <section class="report-card design-suggestions">
+        <div class="report-heading"><div><span class="section-kicker">06 · LIGHTWEIGHT REFERENCE</span><h2>Research Design Suggestions</h2><p>该模块为轻量研究设计参考，不作为 MVP 核心能力。</p></div><span class="future-package-badge">PHASE 2 · FUTURE CAPABILITY</span></div>
+        <div id="design-options" class="design-options"></div>
+      </section>
+
+      <section class="report-card">
+        <div class="report-heading"><div><span class="section-kicker">07 · ADVISOR CONVERSATION</span><h2>Advisor Discussion Checklist</h2><p>把 Research Package 带去组会前，可以与导师确认这些关键判断。</p></div></div>
+        <div class="advisor-checklist">
+          <label><input type="checkbox" /><span>这个 Gap 是否真的重要？</span></label>
+          <label><input type="checkbox" /><span>这个 RQ 是否足够聚焦？</span></label>
+          <label><input type="checkbox" /><span>数据是否可获得？</span></label>
+          <label><input type="checkbox" /><span>方法是否可行？</span></label>
+          <label><input type="checkbox" /><span>是否有理论或实践贡献？</span></label>
+          <label><input type="checkbox" /><span>是否适合作为开题方向？</span></label>
+        </div>
+      </section>
+
+      <section class="research-ready-card">
+        <div><span class="section-kicker">FINAL DELIVERABLE SUMMARY</span><h2>Research Ready Package</h2><p>从研究机会、问题到证据与讨论清单，已形成一份可以带去和导师继续推进的研究准备材料。</p></div>
+        <div class="ready-items"><span>✓ Research Gap</span><span>✓ Research Question</span><span>✓ Hypothesis</span><span>✓ Evidence Summary</span><span>✓ Design Suggestions</span><span>✓ Advisor Checklist</span></div>
+        <div class="ready-actions"><button class="ghost-button package-export" type="button">Export PDF</button><button class="secondary-button package-share" type="button">Share with Advisor</button><a class="ghost-button" href="./index.html">Back to Workspace</a></div>
+      </section>
+    </main>
+
+    <section id="package-empty-state" class="workspace-empty-state package-empty" hidden>
+      <span class="empty-state-icon">RP</span><span class="section-kicker">RESEARCH PACKAGE</span><h1>请先完成 Research Question Generation</h1><p>选择至少一个 Research Question 后，系统才能生成最终研究准备包。</p><a class="secondary-button" href="./rq-generation.html">返回 RQ Generation</a>
+    </section>
+    <div id="package-toast" class="package-toast" role="status"></div>
+    <script src="./research-package.js"></script>
+  </body>
+</html>

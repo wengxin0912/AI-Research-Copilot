@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="AI Research Copilot Research Gap Analysis Workspace" />
+    <title>Gap Analysis - AI Research Copilot</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body class="workspace-page">
+    <div class="workspace-shell">
+      <header class="topbar workspace-topbar">
+        <a class="brand" href="./index.html" aria-label="返回首页">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none">
+              <path d="M6.5 7.5 12 4l5.5 3.5v7L12 18l-5.5-3.5v-7Z" />
+              <path d="m9.2 11.3 1.8 1.8 3.9-4.2" />
+            </svg>
+          </span>
+          <span>AI Research Copilot</span>
+        </a>
+
+        <nav class="main-nav" aria-label="工作区导航">
+          <a class="nav-link" href="./index.html">
+            <svg viewBox="0 0 24 24" fill="none"><path d="M4 5.5A1.5 1.5 0 0 1 5.5 4h5v7h-7V5.5ZM13.5 4h5A1.5 1.5 0 0 1 20 5.5V9h-6.5V4ZM3.5 14h7v6h-5A1.5 1.5 0 0 1 4 18.5V14ZM13.5 12h6.5v6.5A1.5 1.5 0 0 1 18.5 20h-5v-8Z" /></svg>
+            工作台
+          </a>
+          <a class="nav-link active" href="#">
+            <svg viewBox="0 0 24 24" fill="none"><path d="M4 19V8m5 11V5m5 14v-7m5 7V9" /><path d="m4 12 5-3 5 5 5-4" /></svg>
+            Gap Analysis
+          </a>
+        </nav>
+
+        <button class="profile" type="button" aria-label="打开用户菜单">
+          <span class="profile-avatar">林</span>
+          <span class="profile-copy"><strong>林同学</strong><small>研究生版</small></span>
+          <svg viewBox="0 0 20 20" fill="none"><path d="m6.5 8 3.5 3.5L13.5 8" /></svg>
+        </button>
+      </header>
+
+      <section class="project-context">
+        <div class="context-main">
+          <a href="./index.html" class="back-link">← 返回工作台</a>
+          <div>
+            <span class="context-kicker">CURRENT PROJECT</span>
+            <h1 id="project-topic"></h1>
+          </div>
+        </div>
+        <div class="context-stats">
+          <div><small>状态</small><strong class="context-status"><i></i> Gap Analysis</strong></div>
+          <div><small>已分析论文</small><strong>128 篇</strong></div>
+          <div><small>更新时间</small><strong>Today</strong></div>
+        </div>
+      </section>
+
+      <main class="gap-workspace">
+        <aside class="literature-panel workspace-column">
+          <div class="column-heading">
+            <div><span class="section-kicker">LITERATURE MAP</span><h2>文献概览</h2></div>
+            <span class="paper-total">128 <small>篇</small></span>
+          </div>
+
+          <section class="map-section">
+            <div class="map-title"><h3>时间分布</h3><span>2019-2026</span></div>
+            <div class="mini-bars" aria-label="论文时间分布图">
+              <span style="height:22%"></span><span style="height:31%"></span><span style="height:43%"></span><span style="height:58%"></span><span style="height:78%"></span><span style="height:92%"></span><span class="current" style="height:67%"></span>
+            </div>
+            <div class="bar-years"><span>2019</span><span>2022</span><span>2026</span></div>
+          </section>
+
+          <section class="map-section">
+            <div class="map-title"><h3>研究方法分布</h3><span>Method</span></div>
+            <div class="distribution-list">
+              <div><label><span>Survey</span><b>42%</b></label><i><span style="width:42%"></span></i></div>
+              <div><label><span>Experiment</span><b>28%</b></label><i><span style="width:28%"></span></i></div>
+              <div><label><span>Case Study</span><b>19%</b></label><i><span style="width:19%"></span></i></div>
+              <div><label><span>Causal Inference</span><b>11%</b></label><i><span style="width:11%"></span></i></div>
+            </div>
+          </section>
+
+          <section class="map-section">
+            <div class="map-title"><h3>研究对象分布</h3><span>Population</span></div>
+            <div class="population-grid">
+              <span class="major">Students <b>68</b></span><span>Teachers <b>27</b></span>
+              <span>Schools <b>19</b></span><span>Families <b>14</b></span>
+            </div>
+          </section>
+
+          <section class="map-section">
+            <div class="map-title"><h3>热点主题</h3><span>Topics</span></div>
+            <div class="topic-list">
+              <span>LLM-assisted learning</span>
+              <span>Educational equity</span>
+              <span>Student engagement</span>
+            </div>
+          </section>
+
+          <section class="map-section keywords-section">
+            <div class="map-title"><h3>高频关键词</h3><span>Keywords</span></div>
+            <div class="keyword-cloud">
+              <span class="large">generative AI</span><span>learning outcomes</span><span>motivation</span>
+              <span class="large">ChatGPT</span><span>higher education</span><span>cognitive load</span>
+            </div>
+          </section>
+        </aside>
+
+        <section class="gaps-panel workspace-column">
+          <div class="gaps-heading">
+            <div><span class="section-kicker">GAP DISCOVERY</span><h2>Candidate Research Gaps</h2><p>系统基于文献结构化与 Evidence Linking 生成</p></div>
+            <span class="gap-count">4 Candidates</span>
+          </div>
+          <div id="gap-list" class="gap-list"></div>
+        </section>
+
+        <aside class="evidence-panel workspace-column">
+          <div class="evidence-heading">
+            <div><span class="section-kicker">TRACEABLE EVIDENCE</span><h2>Evidence Linking</h2><p>该 Gap 的文献证据链</p></div>
+            <span class="evidence-live"><i></i> Linked</span>
+          </div>
+          <div class="selected-gap-summary">
+            <span id="evidence-type">Population Gap</span>
+            <h3 id="evidence-title">弱势学生群体研究不足</h3>
+            <div class="evidence-strength"><small>Evidence Support</small><strong id="evidence-strength">Strong</strong></div>
+          </div>
+          <div id="evidence-accordions" class="evidence-accordions"></div>
+        </aside>
+      </main>
+
+      <section class="prioritization-section" aria-labelledby="priority-title">
+        <div class="prioritization-heading">
+          <div>
+            <span class="section-kicker">GAP PRIORITIZATION</span>
+            <h2 id="priority-title">Top Candidate Gaps</h2>
+            <p>基于用户选择与 Gap Evaluation 结果生成</p>
+          </div>
+          <div class="prioritization-controls">
+            <span class="selected-counter">Selected Gaps (<b id="selected-gap-count">0</b>)</span>
+            <label for="candidate-sort">
+              <span>Sort By</span>
+              <select id="candidate-sort">
+                <option value="priority">Priority</option>
+                <option value="novelty">Novelty</option>
+                <option value="significance">Significance</option>
+                <option value="feasibility">Feasibility</option>
+              </select>
+            </label>
+          </div>
+        </div>
+
+        <div id="top-candidates" class="top-candidates">
+          <div class="candidate-empty">
+            <span>＋</span>
+            <strong>还没有候选 Gap</strong>
+            <p>在上方 Gap Card 中点击「加入候选」，系统将帮助你比较并确定最值得推进的研究机会。</p>
+          </div>
+        </div>
+
+        <div class="gap-summary-panel">
+          <div class="summary-heading">
+            <div><span class="section-kicker">PRIORITIZATION OUTPUT</span><h3>Gap Summary</h3></div>
+            <span>用于生成下一步 Research Questions</span>
+          </div>
+          <div id="gap-summary-list" class="gap-summary-list">
+            <div class="summary-empty">Selected Gap 1 / 2 / 3 将显示在这里</div>
+          </div>
+        </div>
+      </section>
+
+      <div class="workspace-actions">
+        <div class="selection-summary"><span id="candidate-count">0</span><div><strong>已加入候选</strong><small>选择值得推进的 Gap</small></div></div>
+        <div class="next-step-copy">
+          <small>Next Step</small>
+          <strong>Generate Research Questions based on selected gaps.</strong>
+        </div>
+        <div class="workspace-action-buttons">
+          <button class="ghost-button regenerate-button" id="regenerate-gaps" type="button">
+            <svg viewBox="0 0 20 20" fill="none"><path d="M16 7V3l-2 2a6 6 0 1 0 1.2 8" /></svg>
+            重新生成 Gap
+          </button>
+          <button class="secondary-button rq-button" id="go-rq" type="button">进入 RQ Generation <span>→</span></button>
+        </div>
+      </div>
+    </div>
+    <script src="./gap-analysis.js"></script>
+  </body>
+</html>
